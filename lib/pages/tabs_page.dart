@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_news_apps/pages/tab1_page.dart';
+import 'package:flutter_news_apps/pages/tab2_page.dart';
+import 'package:flutter_news_apps/services/new_services.dart';
 import 'package:provider/provider.dart';
 
 class TabsPage extends StatelessWidget {
@@ -11,7 +13,7 @@ class TabsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => new _NavegacionModel(),
-      child: Scaffold(
+      child: const Scaffold(
         body: _Paginas(),
         bottomNavigationBar: _Navegacion(),
       ),
@@ -27,11 +29,16 @@ class _Navegacion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final navegacionModel = Provider.of<_NavegacionModel>(context);
+    final newServices = Provider.of<NewsServices>(context, listen: false);
 
     return BottomNavigationBar(
       currentIndex: navegacionModel.paginaActual,
-      onTap: (index) => navegacionModel.paginaActual = index,
-      items: [
+      onTap: (index) {
+        print('Switch page to $index');
+        newServices.getTopHeadlines(index);
+        navegacionModel.paginaActual = index;
+      },
+      items: const [
         BottomNavigationBarItem(
           icon: Icon(Icons.person),
           label: 'Top'
@@ -39,6 +46,10 @@ class _Navegacion extends StatelessWidget {
         BottomNavigationBarItem(
           icon: Icon(Icons.public),
           label: 'Business'
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.sports),
+          label: 'Sports'
         ),
       ]
     );
@@ -57,11 +68,10 @@ class _Paginas extends StatelessWidget {
     return PageView(
       controller: navegacionModel.pageController,
       physics: NeverScrollableScrollPhysics(),
-      children: [
+      children: const [
         Tab1Page(),
-        Container(
-          color: Colors.green,
-        )
+        Tab1Page(),
+        Tab2Page(title: 'Sports'),
       ],
     );
   }
@@ -85,6 +95,7 @@ class _NavegacionModel with ChangeNotifier {
       curve: Curves.easeInOut
     );
     notifyListeners();
+
   }
 
 }

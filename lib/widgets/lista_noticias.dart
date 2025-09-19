@@ -116,7 +116,7 @@ class _TarjetaTopBar extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Text('${index + 1}.', style: TextStyle(color: miTema.primaryColor)),
+          Text('${index + 1}.', style: TextStyle(color: Colors.blue)),
           Text('${noticia.source.name}'),
         ],
       ),
